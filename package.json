@@ -1,0 +1,133 @@
+{
+  "name": "quick-runner-antigravity",
+  "displayName": "Quick Runner AntiGravity",
+  "description": "Execute o arquivo atual ou selecionado no terminal integrado com um clique (menu de contexto e botão Play).",
+  "version": "1.0.0",
+  "publisher": "dyduq12",
+  "license": "SEE LICENSE IN LICENSE",
+  "engines": { "vscode": "^1.75.0" },
+  "categories": ["Other"],
+  "keywords": ["run", "terminal", "quick run", "code runner", "antigravity"],
+  "main": "./extension.js",
+  "activationEvents": [],
+  "extensionKind": ["workspace"],
+  "capabilities": {
+    "untrustedWorkspaces": {
+      "supported": false,
+      "description": "Executar arquivos exige um workspace confiável."
+    },
+    "virtualWorkspaces": {
+      "supported": false,
+      "description": "Requer arquivos no disco local."
+    }
+  },
+  "contributes": {
+    "commands": [
+      {
+        "command": "quickRunnerAntiGravity.run",
+        "title": "Executar no Terminal (Quick Run)",
+        "category": "Quick Runner",
+        "icon": "$(play)"
+      }
+    ],
+    "menus": {
+      "explorer/context": [
+        {
+          "command": "quickRunnerAntiGravity.run",
+          "when": "!explorerResourceIsFolder",
+          "group": "navigation@1"
+        }
+      ],
+      "editor/context": [
+        {
+          "command": "quickRunnerAntiGravity.run",
+          "when": "resourceScheme == file",
+          "group": "navigation@1"
+        }
+      ],
+      "editor/title": [
+        {
+          "command": "quickRunnerAntiGravity.run",
+          "when": "resourceScheme == file",
+          "group": "navigation@1"
+        }
+      ],
+      "commandPalette": [
+        {
+          "command": "quickRunnerAntiGravity.run",
+          "when": "editorIsOpen"
+        }
+      ]
+    },
+    "keybindings": [
+      {
+        "command": "quickRunnerAntiGravity.run",
+        "key": "ctrl+alt+r",
+        "mac": "cmd+alt+r",
+        "when": "editorTextFocus"
+      }
+    ],
+    "configuration": {
+      "title": "Quick Runner AntiGravity",
+      "properties": {
+        "quickRunnerAntiGravity.commands": {
+          "type": "object",
+          "default": {},
+          "markdownDescription": "Sobrescreve ou adiciona comandos. A chave é uma extensão (`.py`) ou nome de arquivo (`Makefile`). O valor é um template com `${file}`, `${fileDir}`, `${fileBasename}`, `${fileBasenameNoExt}` e `${exe}`. Exemplo: `{ \".py\": \"python3 -u ${file}\" }`.",
+          "additionalProperties": { "type": "string" }
+        },
+        "quickRunnerAntiGravity.reuseTerminal": {
+          "type": "boolean",
+          "default": true,
+          "description": "Reutiliza o terminal 'Quick Run' em vez de criar um novo a cada execução."
+        },
+        "quickRunnerAntiGravity.clearBeforeRun": {
+          "type": "boolean",
+          "default": false,
+          "description": "Limpa o terminal antes de cada execução."
+        },
+        "quickRunnerAntiGravity.saveBeforeRun": {
+          "type": "boolean",
+          "default": true,
+          "description": "Salva o arquivo antes de executar."
+        },
+        "quickRunnerAntiGravity.focusTerminal": {
+          "type": "boolean",
+          "default": false,
+          "description": "Move o foco para o terminal após disparar o comando."
+        },
+        "quickRunnerAntiGravity.pythonCommand": {
+          "type": "string",
+          "default": "",
+          "description": "Executável do Python. Vazio = 'python' no Windows e 'python3' em Linux/macOS."
+        },
+        "quickRunnerAntiGravity.typescriptRunner": {
+          "type": "string",
+          "enum": ["npx tsx", "npx ts-node", "bun"],
+          "default": "npx tsx",
+          "description": "Runner usado para arquivos .ts."
+        },
+        "quickRunnerAntiGravity.cCompiler": {
+          "type": "string",
+          "default": "gcc",
+          "description": "Compilador para arquivos .c."
+        },
+        "quickRunnerAntiGravity.cppCompiler": {
+          "type": "string",
+          "default": "g++",
+          "description": "Compilador para arquivos .cpp."
+        }
+      }
+    }
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/dyduq12/quick-runner-antigravity.git"
+  },
+  "scripts": {
+    "package": "vsce package"
+  },
+  "devDependencies": {
+    "@vscode/vsce": "^3.0.0"
+  }
+}
